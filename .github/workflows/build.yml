@@ -11,15 +11,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build debug APK
-        run: |
-          gradle wrapper --gradle-version 8.9 || true
-          chmod +x ./gradlew || true
-          if [ -f ./gradlew ]; then ./gradlew assembleDebug; else gradle assembleDebug; fi
+        uses: android-actions/build-android-app@v1
+        with:
+          gradle-task: assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-
