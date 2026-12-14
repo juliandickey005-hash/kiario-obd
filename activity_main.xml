@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/panel"
+        android:padding="10dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Kia Rio OBD AI  •  2014 1.6L Automatic (A6GF1)"
+            android:textColor="@color/text"
+            android:textStyle="bold"
+            android:textSize="20sp"/>
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Disconnected"
+            android:textColor="@color/warn"
+            android:textSize="14sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+        <Spinner
+            android:id="@+id/deviceSpinner"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/panel"
+            android:padding="8dp"/>
+        <Button android:id="@+id/btnRefresh" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Refresh" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnConnect" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Connect" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnDisconnect" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Disconnect" android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnScan" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Scan TCM/PCM"/>
+        <Button android:id="@+id/btnLive" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Live Monitor" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnFreeze" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Freeze Frame" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnClear" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Clear Codes" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnTopology" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Topology" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnAnalyze" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="AI Analyze" android:layout_marginStart="6dp"/>
+        <Button android:id="@+id/btnSave" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="Save Log" android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/panel"
+            android:padding="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Trouble Codes / Live Data" android:textColor="@color/primary" android:textStyle="bold"/>
+                <Button android:id="@+id/btnStopLive" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Stop Live" android:textSize="10sp" android:minHeight="0dp" android:padding="4dp"/>
+            </LinearLayout>
+            <com.kiario.obd.ui.LiveGraphView
+                android:id="@+id/liveGraph"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginTop="6dp"
+                android:background="#0C1014"/>
+            <TextView android:id="@+id/graphLegend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Live graph: RPM (cyan), Speed (green), ATF°C* (orange), Throttle% (white)" android:textColor="@color/muted" android:textSize="10sp"/>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp">
+                <TextView
+                    android:id="@+id/outputText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ready. Pair an ELM327 (Bluetooth) in Android settings, then Refresh → Connect → Scan TCM/PCM.\n\nNote: BlueDriver uses a proprietary protocol and is not supported by this app; use a standard ELM327 adapter."
+                    android:textColor="@color/text"
+                    android:textSize="14sp"
+                    android:typeface="monospace"/>
+            </ScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/panel"
+            android:padding="10dp"
+            android:layout_marginStart="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI Second Brain (Transmission)" android:textColor="@color/accent" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Symptoms / notes (what it does, when, hot/cold, speeds):" android:textColor="@color/muted" android:textSize="12sp" android:layout_marginTop="6dp"/>
+            <EditText
+                android:id="@+id/notesInput"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:gravity="top"
+                android:hint="e.g. harsh 2-3 shift when warm, flare at 40 mph, no reverse delay..."
+                android:textColor="@color/text"
+                android:textColorHint="@color/muted"
+                android:background="#111820"
+                android:padding="8dp"
+                android:inputType="textMultiLine"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gemini API key (optional, saved on device):" android:textColor="@color/muted" android:textSize="12sp" android:layout_marginTop="6dp"/>
+            <EditText
+                android:id="@+id/apiKeyInput"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="AIza... (leave blank for offline analysis)"
+                android:textColor="@color/text"
+                android:textColorHint="@color/muted"
+                android:background="#111820"
+                android:padding="8dp"
+                android:inputType="textPassword"/>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp">
+                <TextView
+                    android:id="@+id/aiText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="AI analysis will appear here. It uses your scan + live data + notes. Verify before repairs."
+                    android:textColor="@color/text"
+                    android:textSize="14sp"/>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Safety: Parked, brake set. Don't clear codes before saving. Don't drive unsafely. AI guidance is informational, not a substitute for a qualified mechanic."
+        android:textColor="@color/muted"
+        android:textSize="11sp"/>
+</LinearLayout>
